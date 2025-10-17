@@ -39,7 +39,7 @@
                 "CMAKE_CXX_COMPILER": "clang++"
             },
             "environment": {
-                "LLVM_CXX_FLAGS": "-fopenmp -fopenmp-cuda-mode"
+                "LLVM_CXX_FLAGS": "-fopenmp"
             }
         },
         {
@@ -153,6 +153,18 @@
             }
         },
         {
+            "name": "llvm_mi210_mpi",
+            "inherits": ["llvm"],
+            "displayName": "LLVM Clang MI210",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "mpicc",
+                "CMAKE_CXX_COMPILER": "mpicxx"
+            },
+            "environment": {
+                "PRESET_CXX_FLAGS": "-fopenmp -offload-arch=gfx90a"
+            }
+        },	
+	{
             "name": "llvm_mi100_mpi",
             "inherits": ["llvm"],
             "displayName": "LLVM Clang MI100",
@@ -161,6 +173,26 @@
             }
         },
         {
+            "name": "llvm_mi300",
+            "inherits": ["llvm"],
+            "displayName": "LLVM Clang MI300X",
+            "environment": {
+                "PRESET_CXX_FLAGS": "-fopenmp-targets=amdgcn-amd-amdhsa -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx942"
+            }
+        },	
+        {
+            "name": "llvm_mi300_mpi",
+            "inherits": ["llvm"],
+            "displayName": "LLVM Clang MI300X",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "mpicc",
+                "CMAKE_CXX_COMPILER": "mpicxx"
+            },
+            "environment": {
+                "PRESET_CXX_FLAGS": "-fopenmp-targets=amdgcn-amd-amdhsa -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx942"
+            }
+        },	
+	{
             "name": "nvhpc_v100",
             "inherits": ["base"],
             "displayName": "NVIDIA NVHPC V100",
